@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Exam Predictor</title>
+    <link rel="stylesheet" href="\static\style.css">
+</head>
+<body>
+
+<div class="form-container">
+        <a href="/index.html">Prediction Model</a>
+    <form id="predictForm">
+
+        <div class="row">
+            <div class="col">
+                <label>ID</label>
+                <input type="number" id="ID" required>
+            </div>
+
+            <div class="col">
+                <label>Gender</label>
+                <select id="Gender" required>
+                    <option value="0">Female</option>
+                    <option value="1">Male</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>Study Hours</label>
+                <input type="number" step="0.1" id="Study_Hours" required>
+            </div>
+
+            <div class="col">
+                <label>Attendance (%)</label>
+                <input type="number" step="0.1" id="Attendance" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>Past Exam Scores</label>
+                <input type="number" step="0.1" id="Past_Exam_Scores" required>
+            </div>
+
+            <div class="col">
+                <label>Internet Access at Home</label>
+                <select id="Internet_Access_at_Home" required>
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>Extracurricular Activities</label>
+                <select id="Extracurricular_Activities" required>
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                </select>
+            </div>
+
+            <div class="col">
+                <label>Final Exam Score (optional)</label>
+                <input type="number" step="0.1" id="Final_Exam_Score" required>
+            </div>
+        </div>
+
+        <button class="btn" type="submit">Predict</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+document.getElementById("predictForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const data = {
+        ID: parseInt(document.getElementById("ID").value),
+        Gender: parseInt(document.getElementById("Gender").value),
+        Study_Hours: parseFloat(document.getElementById("Study_Hours").value),
+        Attendance: parseFloat(document.getElementById("Attendance").value),
+        Past_Exam_Scores: parseFloat(document.getElementById("Past_Exam_Scores").value),
+        Internet_Access_at_Home: parseInt(document.getElementById("Internet_Access_at_Home").value),
+        Extracurricular_Activities: parseInt(document.getElementById("Extracurricular_Activities").value),
+        Final_Exam_Score: parseFloat(document.getElementById("Final_Exam_Score").value)
+    };
+
+    try {
+        const response = await fetch("http://127.0.0.1:5000/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+        document.getElementById("result").innerText = result.message;
+
+    } catch (err) {
+        console.error(err);
+        document.getElementById("result").innerText = "Error: Could not get prediction";
+    }
+});
+</script>
+
+</body>
+</html>
