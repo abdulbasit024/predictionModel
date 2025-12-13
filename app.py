@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, render_template
 from flask_cors import CORS
 import pickle
 import numpy as np
@@ -14,6 +14,10 @@ with open("trainedModel.pkl", "rb") as f:
 # Load scaler
 with open("scaler.pkl", "rb") as f:
     scaler = pickle.load(f)
+
+@app.route('/')
+def home():
+    return render_template('index.html')
 
 @app.route('/predict', methods=['POST'])
 def predict():

@@ -6,7 +6,7 @@ from sklearn.preprocessing import StandardScaler
 warnings.filterwarnings("ignore", message="X does not have valid feature names")
 
 
-model_path = r'D:\MachineLearning\modelApi\trainedModel.pkl'  # your saved model
+model_path = r'trainedModel.pkl'  # your saved model
 
 with open(model_path, 'rb') as f:
         model = pickle.load(f)
